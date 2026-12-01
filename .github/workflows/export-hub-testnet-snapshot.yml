@@ -81,25 +81,25 @@ jobs:
           RUNNING_VERSION=$(curl -s https://rpc.provider-sentry-01.hub-testnet.polypore.xyz/abci_info | jq -r '.result.response.version')
           echo "Running gaiad version: $RUNNING_VERSION"
           echo "RUNNING_VERSION=$RUNNING_VERSION" >> $GITHUB_ENV
-      # - name: Download binary from cosmos/gaia repo
-      #   run: |
-      #     sudo wget -nv https://github.com/cosmos/gaia/releases/download/${{ env.RUNNING_VERSION }}/gaiad-${{ env.RUNNING_VERSION }}-linux-amd64 -O /usr/local/bin/gaiad
-      #     sudo chmod +x /usr/local/bin/gaiad
-      - name: Build gaia from source
+      - name: Download binary from cosmos/gaia repo
         run: |
-          cd /home/runner
-          git clone https://github.com/cosmos/gaia.git
-          cd gaia
-          echo "Checking out branch ${{ env.RUNNING_VERSION }}"
-          git checkout ${{ env.RUNNING_VERSION }}
-          echo "git branch:"
-          git branch
-          echo "make build..."
-          make build
-          echo "Installing gaiad..."
-          sudo cp build/gaiad /usr/local/bin/gaiad
-          echo "gaiad version:"
-          gaiad version
+          sudo wget -nv https://github.com/cosmos/gaia/releases/download/${{ env.RUNNING_VERSION }}/gaiad-${{ env.RUNNING_VERSION }}-linux-amd64 -O /usr/local/bin/gaiad
+          sudo chmod +x /usr/local/bin/gaiad
+      # - name: Build gaia from source
+      #   run: |
+      #     cd /home/runner
+      #     git clone https://github.com/cosmos/gaia.git
+      #     cd gaia
+      #     echo "Checking out branch ${{ env.RUNNING_VERSION }}"
+      #     git checkout ${{ env.RUNNING_VERSION }}
+      #     echo "git branch:"
+      #     git branch
+      #     echo "make build..."
+      #     make build
+      #     echo "Installing gaiad..."
+      #     sudo cp build/gaiad /usr/local/bin/gaiad
+      #     echo "gaiad version:"
+      #     gaiad version
       - name: Initializing chain to sync with Hub Testnet
         env:
           NODE_MONIKER: provider
