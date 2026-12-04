@@ -70,14 +70,18 @@ jobs:
       #     RUNNING_VERSION=$(curl -s $RPC_NODE/abci_info | jq -r '.result.response.version')
       #     echo "$RUNNING_VERSION"
       #     echo "RUNNING_VERSION=$RUNNING_VERSION" >> $GITHUB_ENV
-      - name: Build gaiad from source
+      - name: Download binary from cosmos/gaia repo
         run: |
-          cd /home/sysadmin
-          git clone https://github.com/cosmos/gaia.git
-          cd gaia
-          git checkout ${{ env.DEVNET_BRANCH }}
-          make build
-          make install
+          sudo wget -nv https://github.com/cosmos/gaia/releases/download/${{ env.DEVNET_BRANCH }}/${{ env.DEVNET_BRANCH }}-linux-amd64 -O /home/sysadmin/go/bin/gaiad
+          sudo chmod +x /home/sysadmin/go/bin/gaiad
+# >      - name: Build gaiad from source
+#         run: |
+#           cd /home/sysadmin
+#           git clone https://github.com/cosmos/gaia.git
+#           cd gaia
+#           git checkout ${{ env.DEVNET_BRANCH }}
+#           make build
+#           make install
       - name: Initializing chain
         env:
           NODE_HOME: /home/sysadmin/.gaia
